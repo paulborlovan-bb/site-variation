@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paulborlovan.com: new variation</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A new layout variation of a web designer's personal home page with an Apple feel: soft colour gradients and a 3D line-art backdrop behind frosted glass panels, a floating glass menu, centred headline, widget-style tiles, client logos in a dock that grows under the pointer, a black band of projects shown on tilted desktop and phone screens, app-icon tech stack, settings-style lists, packages with prices and a grouped question list. Portfolio website prototype.">
+<meta name="claude:search" content="A new layout variation of a web designer's personal home page with an Apple feel: soft colour gradients that change from section to section (the 3D line-art backdrop changes colour with them, and the page turns dark for the work gallery) behind frosted glass panels, a floating glass menu, centred headline, widget-style tiles, client logos in a dock that grows under the pointer, a black band of projects shown on tilted desktop and phone screens, app-icon tech stack, settings-style lists, packages with prices and a grouped question list. Portfolio website prototype.">
 <script>if(navigator.webdriver)document.documentElement.classList.add('wd')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
@@ -32,7 +32,20 @@ section{padding-top:clamp(80px,10vw,140px)}
 h2{font-size:clamp(34px,4.6vw,56px);font-weight:600;letter-spacing:-.032em;line-height:1.05;text-wrap:balance}
 h3{font-size:24px;font-weight:600;letter-spacing:-.022em;line-height:1.15}
 .g1{color:var(--g1)}
-.aura{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(42% 38% at 8% 14%,rgba(196,181,253,.34),transparent 70%),radial-gradient(38% 34% at 94% 26%,rgba(147,197,253,.32),transparent 70%),radial-gradient(46% 40% at 78% 92%,rgba(249,200,225,.3),transparent 70%),radial-gradient(40% 40% at 14% 86%,rgba(167,233,214,.26),transparent 70%)}
+/* colour scenes: html[data-scene] sets the sky; registered colours fade, the backdrop lines follow via "bp:tint" */
+@property --sky{syntax:"<color>";inherits:true;initial-value:#f5f5f7}
+@property --a1{syntax:"<color>";inherits:true;initial-value:rgba(196,181,253,.34)}
+@property --a2{syntax:"<color>";inherits:true;initial-value:rgba(147,197,253,.32)}
+@property --a3{syntax:"<color>";inherits:true;initial-value:rgba(249,200,225,.3)}
+@property --a4{syntax:"<color>";inherits:true;initial-value:rgba(167,233,214,.26)}
+@property --bandA{syntax:"<number>";inherits:true;initial-value:1}
+html{transition:--sky 1.2s var(--ease),--a1 1.2s var(--ease),--a2 1.2s var(--ease),--a3 1.2s var(--ease),--a4 1.2s var(--ease),--bandA 1s var(--ease)}
+html[data-scene=night]{--sky:#0a0a0c;--a1:rgba(76,58,180,.32);--a2:rgba(30,84,170,.28);--a3:rgba(118,44,112,.2);--a4:rgba(18,112,116,.18);--bandA:0}
+html[data-scene=sky]{--sky:#f1f5fb;--a1:rgba(147,197,253,.46);--a2:rgba(125,211,252,.38);--a3:rgba(199,210,254,.38);--a4:rgba(186,230,253,.36)}
+html[data-scene=blush]{--sky:#faf6f4;--a1:rgba(251,207,232,.42);--a2:rgba(254,226,204,.36);--a3:rgba(240,214,244,.32);--a4:rgba(255,236,220,.34)}
+html[data-scene=lilac]{--sky:#f5f5fc;--a1:rgba(199,210,254,.46);--a2:rgba(216,204,255,.34);--a3:rgba(186,213,255,.36);--a4:rgba(244,214,240,.28)}
+html[data-scene=mint]{--sky:#f3f8f6;--a1:rgba(167,243,208,.4);--a2:rgba(153,246,228,.32);--a3:rgba(186,230,253,.32);--a4:rgba(217,249,157,.24)}
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;background-color:var(--sky);background-image:radial-gradient(42% 38% at 8% 14%,var(--a1),transparent 70%),radial-gradient(38% 34% at 94% 26%,var(--a2),transparent 70%),radial-gradient(46% 40% at 78% 92%,var(--a3),transparent 70%),radial-gradient(40% 40% at 14% 86%,var(--a4),transparent 70%)}
 .card{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.54) 52%,rgba(255,255,255,.36) 100%);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border-radius:28px;box-shadow:var(--gsh);transition:translate .5s var(--ease),box-shadow .5s var(--ease)}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,#fff,rgba(255,255,255,.3) 36%,rgba(255,255,255,.08) 64%,rgba(0,0,0,.07));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:4}
 a.card:hover{translate:0 -4px;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(0,0,0,.04),0 22px 44px -18px rgba(0,0,0,.24)}
@@ -57,6 +70,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.gal:focus-visible{ou
 /* floating glass menu: a twist on the pill menu, with a highlight that follows the section you are in */
 .fnav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:max-content;z-index:30;display:flex;align-items:center;gap:6px;padding:6px;border-radius:980px;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.54));-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,0,0,.06),0 16px 36px -14px rgba(0,0,0,.3);transition:top .35s var(--ease),box-shadow .35s}
 .fnav.compact{top:10px}
+.fnav::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(180deg,rgba(46,46,52,.88),rgba(18,18,22,.78));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.08);opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
+html[data-scene=night] .fnav::before{opacity:1}
+.fnav .me,.fnav .links a,.fnav .seg a,.burger i{transition:color .5s,background .5s}
+html[data-scene=night] .fnav .me{color:#f5f5f7}
+html[data-scene=night] .fnav .links{background:rgba(255,255,255,.08)}
+html[data-scene=night] .fnav .links a{color:#c7c7cc}
+html[data-scene=night] .fnav .links a:hover{color:#fff}
+html[data-scene=night] .fnav .links a.on{color:#1d1d1f}
+html[data-scene=night] .hl{background:linear-gradient(180deg,#fff,#dcdce2);box-shadow:inset 0 1px 0 #fff,0 6px 12px -6px rgba(0,0,0,.6)}
+html[data-scene=night] .fnav .seg{background:rgba(255,255,255,.1)}
+html[data-scene=night] .fnav .seg a{color:#a1a1a6}
+html[data-scene=night] .fnav .seg a.on{background:#48484e;color:#fff;box-shadow:none}
+html[data-scene=night] .fnav .btn{background:linear-gradient(180deg,#fff,#e2e2e8);color:#1d1d1f;box-shadow:inset 0 1px 0 #fff,0 10px 22px -12px rgba(0,0,0,.7)}
+html[data-scene=night] .burger{background:rgba(255,255,255,.12)}
+html[data-scene=night] .burger i{background:#f5f5f7}
 .me{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;padding-right:10px;transition:padding .35s var(--ease)}
 .me img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.2)}
 .nm{max-width:160px;overflow:hidden;white-space:nowrap;transition:max-width .4s var(--ease),opacity .3s}
@@ -120,7 +148,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.gal:focus-visible{ou
 .tile::after{content:attr(data-n);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:500;color:#fff;background:rgba(29,29,31,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:4px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}
 .tile:hover::after{opacity:1}
 /* work band */
-.band{background:radial-gradient(70% 55% at 50% 0%,#1d1835 0%,rgba(29,24,53,0) 70%),radial-gradient(45% 40% at 92% 100%,#101b2e 0%,rgba(16,27,46,0) 70%),radial-gradient(40% 40% at 4% 90%,#1a1420 0%,rgba(26,20,32,0) 70%),#0a0a0c;color:#f5f5f7;margin-top:clamp(80px,10vw,140px);padding-block:clamp(72px,9vw,120px) clamp(56px,7vw,96px);position:relative;overflow:hidden}
+.band{--fe:clamp(100px,11vw,170px);isolation:isolate;color:#f5f5f7;margin-top:clamp(16px,3vw,48px);padding-block:clamp(150px,15vw,215px) clamp(140px,14vw,200px);position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 50% 0%,#1d1835 0%,rgba(29,24,53,0) 70%),radial-gradient(45% 40% at 92% 100%,#101b2e 0%,rgba(16,27,46,0) 70%),radial-gradient(40% 40% at 4% 90%,#1a1420 0%,rgba(26,20,32,0) 70%),#0a0a0c;-webkit-mask:linear-gradient(transparent,#000 var(--fe),#000 calc(100% - var(--fe)),transparent);mask:linear-gradient(transparent,#000 var(--fe),#000 calc(100% - var(--fe)),transparent);opacity:var(--bandA);pointer-events:none}
 .band::before{content:"";position:absolute;inset:-30% 10% auto;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent);pointer-events:none}
 .band h2{color:#f5f5f7}.band .sub{color:#a1a1a6;max-width:44ch;margin-top:12px}
 .gnav{display:flex;gap:12px}
@@ -254,7 +283,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--hair);paddin
 .tpl,.quotes{grid-template-columns:1fr}.partner ul.ck{grid-template-columns:1fr}
 .gc{min-height:540px}.stage{min-height:250px}
 .dock{height:auto;flex-wrap:wrap;justify-content:center;overflow:visible;gap:8px;padding:10px}.tile{height:52px;width:calc(var(--bw)*.8)}.tile img{height:22px}.tile.sq img{height:30px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.burger i,.tile,.tile img,.rig,.go,.btn,.btn::after,.ar,.hl,.nm,.sheet,.fnav{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.burger i,.tile,.tile img,.rig,.go,.btn,.btn::after,.ar,.hl,.nm,.sheet,.fnav,.fnav::before{transition:none}}
 </style>
 </head>
 <body>
@@ -324,7 +353,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--hair);paddin
   <div class="card grp" id="svc"></div>
 </div></section>
 
-<section><div class="wrap quotes">
+<section id="quotes"><div class="wrap quotes">
   <figure class="card q rv"><p>“We have been working with Paul for the past four years, and the collaboration has been excellent. He has always been open to our ideas and has also come up with valuable suggestions to improve our website. Whenever an urgent issue came up, he handled it quickly and efficiently. We truly appreciate his professionalism and reliability.”</p><figcaption class="by"><span class="mono">F</span><span><b>Florin</b><br><span class="g1">CEO of Bonbila</span></span></figcaption></figure>
   <figure class="card q rv"><p>“They took the time to understand our business and the image we wanted to present, and they have consistently delivered high-quality work. We are very happy with the design and overall look of our website. Communication is always smooth and efficient, and deadlines are respected.”</p><figcaption class="by"><span class="mono">BM</span><span><b>Billy Miller</b><br><span class="g1">Assured Hope Ministries</span></span></figcaption></figure>
 </div></section>
@@ -435,6 +464,12 @@ for(const a of sheet.querySelectorAll('a'))a.addEventListener('click',()=>setShe
 document.addEventListener('click',e=>{if(sheet.classList.contains('open')&&!sheet.contains(e.target)&&!burger.contains(e.target))setSheet(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
 const fnav=document.getElementById('fnav'),hl=document.getElementById('hl'),navLinks=[...document.querySelectorAll('#links a')];
+const SC={dawn:{ink:'#2B2B2B',accent:'#21B30B'},night:{ink:'#DADAE6',accent:'#8AB4FF'},sky:{ink:'#22314A',accent:'#2F7BF6'},blush:{ink:'#3A2F35',accent:'#D6457E'},lilac:{ink:'#2D2B42',accent:'#6366F1'},mint:{ink:'#1F3330',accent:'#21B30B'}};
+const zones=[['#top','dawn'],['#work','night'],['#templates','sky'],['#services','blush'],['#quotes','blush'],['#about','blush'],['#prices','lilac'],['#agency','lilac'],['#faq','mint'],['#contact','mint'],['body>.page>footer,footer','mint']].map(([q,n])=>[document.querySelector(q),n]).filter(z=>z[0]);
+let scene='';const setScene=n=>{if(n===scene)return;scene=n;document.documentElement.dataset.scene=n;window.__bpTint=SC[n];dispatchEvent(new CustomEvent('bp:tint',{detail:SC[n]}))};
+const pickScene=()=>{const vh=innerHeight,mid=vh*.5;let n='dawn';for(const [el,name] of zones){const r=el.getBoundingClientRect();if(r.top>mid)break;if(r.bottom<=mid){n=name==='night'?'sky':name;continue}
+  if(name==='night'){if(r.top<vh*.3&&r.bottom>vh*.7)n='night';else if(r.top<vh*.3)n='sky';break}n=name;break}setScene(n)};
+let sceneRaf=0;const queueScene=()=>{if(!sceneRaf)sceneRaf=requestAnimationFrame(()=>{sceneRaf=0;pickScene()})};addEventListener('scroll',queueScene,{passive:true});addEventListener('resize',queueScene);pickScene();
 const onScroll=()=>fnav.classList.toggle('compact',scrollY>80);addEventListener('scroll',onScroll,{passive:true});onScroll();
 let cur=null;const mark=id=>{cur=id;const a=navLinks.find(x=>x.hash==='#'+id);navLinks.forEach(x=>x.classList.toggle('on',x===a));if(a){hl.style.left=a.offsetLeft+'px';hl.style.width=a.offsetWidth+'px';hl.style.opacity=1}else hl.style.opacity=0};
 const spy=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)mark(e.target.dataset.spy)}},{rootMargin:'-45% 0px -50% 0px'});
